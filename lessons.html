@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ICT Lessons - HTML, CSS, JavaScript</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-image: url("https://images7.alphacoders.com/136/thumb-1920-1362875.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 80px auto 50px auto;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 10px;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #ffcc00;
+}
+
+h2 {
+    margin-top: 40px;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 5px;
+}
+
+p, ul, ol {
+    margin: 15px 0;
+}
+
+ul, ol {
+    padding-left: 20px;
+}
+
+code {
+    background: #222;
+    color: #0f0;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.example {
+    background: #111;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+
+a.home {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #fff176;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>ICT Lessons</h1>
+
+<!-- HTML Section -->
+<h2>HTML (HyperText Markup Language)</h2>
+<p>HTML is the standard markup language used to create the structure of webpages. It defines elements such as headings, paragraphs, lists, links, images, forms, tables, and more.</p>
+
+<h3>Main Parts of HTML</h3>
+<ul>
+<li><strong>&lt;!DOCTYPE html&gt;</strong> - Declaration of HTML version.</li>
+<li><strong>&lt;html&gt;</strong> - Root element that wraps the entire page.</li>
+<li><strong>&lt;head&gt;</strong> - Contains meta information, title, links to CSS or scripts.</li>
+<li><strong>&lt;title&gt;</strong> - Sets the page title visible on browser tab.</li>
+<li><strong>&lt;body&gt;</strong> - Contains visible content: text, images, links, forms, tables.</li>
+<li><strong>Headings:</strong> &lt;h1&gt; to &lt;h6&gt; for page titles and section headings.</li>
+<li><strong>Paragraph:</strong> &lt;p&gt; to hold text blocks.</li>
+<li><strong>Links:</strong> &lt;a href="url"&gt; to navigate to another page or website.</li>
+<li><strong>Images:</strong> &lt;img src="path" alt="description"&gt; to display images.</li>
+<li><strong>Lists:</strong> &lt;ul&gt; (unordered), &lt;ol&gt; (ordered), &lt;li&gt; (list items).</li>
+<li><strong>Forms:</strong> &lt;form&gt; with inputs, buttons, radio, checkboxes for user data.</li>
+<li><strong>Tables:</strong> &lt;table&gt; with &lt;tr&gt;, &lt;td&gt;, &lt;th&gt; for structured data.</li>
+<li><strong>Semantic Elements:</strong> &lt;header&gt;, &lt;footer&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt; for meaningful structure.</li>
+</ul>
+
+<div class="example">
+<code>&lt;h1&gt;Welcome to ICT&lt;/h1&gt;<br>
+&lt;p&gt;This is an example paragraph.&lt;/p&gt;<br>
+&lt;a href="homepage.html"&gt;Go Home&lt;/a&gt;</code>
+</div>
+
+<!-- CSS Section -->
+<h2>CSS (Cascading Style Sheets)</h2>
+<p>CSS is used to style and layout HTML elements. It controls colors, fonts, spacing, positioning, and animations on a webpage.</p>
+
+<h3>Main Parts of CSS</h3>
+<ul>
+<li><strong>Selectors:</strong> Identify HTML elements to style (e.g., <code>p</code>, <code>.class</code>, <code>#id</code>).</li>
+<li><strong>Properties:</strong> Define which style to apply (e.g., color, font-size, margin, padding).</li>
+<li><strong>Values:</strong> Set the property value (e.g., red, 20px, 50%).</li>
+<li><strong>External CSS:</strong> Using <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>.</li>
+<li><strong>Internal CSS:</strong> Using <code>&lt;style&gt; ... &lt;/style&gt;</code> inside &lt;head&gt;.</li>
+<li><strong>Inline CSS:</strong> Using <code>style="..."</code> in HTML tags.</li>
+<li><strong>Box Model:</strong> Content, padding, border, margin.</li>
+<li><strong>Flexbox & Grid:</strong> Layout systems for positioning elements.</li>
+<li><strong>Animations & Transitions:</strong> Smooth effects on hover, click, or page load.</li>
+</ul>
+
+<div class="example">
+<code>p { color: red; font-size: 18px; }<br>
+#header { background: #333; color: white; }<br>
+.container { display: flex; justify-content: center; }</code>
+</div>
+
+<!-- JavaScript Section -->
+<h2>JavaScript (JS)</h2>
+<p>JavaScript is a programming language used to make web pages interactive. It can manipulate HTML and CSS, respond to user events, and perform calculations.</p>
+
+<h3>Main Parts of JavaScript</h3>
+<ul>
+<li><strong>Variables:</strong> Store data using <code>let</code>, <code>const</code>, or <code>var</code>.</li>
+<li><strong>Data Types:</strong> String, Number, Boolean, Array, Object.</li>
+<li><strong>Operators:</strong> Arithmetic (+, -, *, /), Comparison (==, ===, >, <), Logical (&&, ||, !).</li>
+<li><strong>Functions:</strong> Block of code performing tasks: <code>function greet(){...}</code>.</li>
+<li><strong>Events:</strong> React to user actions like click, hover, submit: <code>onclick, onmouseover</code>.</li>
+<li><strong>Conditionals:</strong> if, else, switch.</li>
+<li><strong>Loops:</strong> for, while, do-while.</li>
+<li><strong>Arrays & Objects:</strong> Store multiple values or structured data.</li>
+<li><strong>DOM Manipulation:</strong> Change HTML elements dynamically: <code>document.getElementById("id")</code>.</li>
+<li><strong>AJAX & Fetch:</strong> Load data asynchronously from server.</li>
+<li><strong>Console & Debugging:</strong> <code>console.log()</code>, breakpoints, alerts.</li>
+</ul>
+
+<div class="example">
+<code>let name = "Alice";<br>
+function greet(){ alert("Hello " + name); }<br>
+document.getElementById("demo").innerText = "Welcome!";</code>
+</div>
+
+<a href="hardwares.html" style="display:inline-block; margin-top:20px; 
+        text-decoration:none; color:#ffcc00; font-weight:bold; font-size:18px;">
+        ➤ Explore Hardware
+    </a>
+</div>
+
+<!-- Footer -->
+<div style="text-align:center; margin-top:40px;">
+<a href="Homepage2.html" class="home">Home</a>
+<p>🌐 2025-2026 The ICT Interactive Learning Website All Rights Reserved.</p>
+</div>
+
+</div>
+</body>
+</html>

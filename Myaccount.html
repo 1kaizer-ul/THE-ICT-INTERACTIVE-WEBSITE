@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Account - ICT Website</title>
+
+<style>
+body{
+    background-image: url("https://images7.alphacoders.com/136/thumb-1920-1362875.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin:0;
+    font-family: Arial;
+}
+
+.container{
+    width:400px;
+    margin:80px auto;
+    background:rgba(0,0,0,0.6); /* transparent background */
+    padding:30px;
+    border-radius:10px;
+    color:white;
+    text-align:center;
+}
+
+h2{
+    text-align:center;
+}
+
+input[type="text"], input[type="file"]{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border: none;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding: 10px;
+    background:#4a0006;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-top:5px;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#800000;
+}
+
+.backBtn{
+    display:block;
+    text-align:center;
+    margin-top:10px;
+    text-decoration:none;
+    background:#555;
+    color:white;
+    padding:10px;
+    border-radius:5px;
+}
+
+.backBtn:hover{
+    background:#333;
+}
+
+.logoutBtn{
+    display:block;
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#ff4d4d;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.logoutBtn:hover{
+    background:#cc0000;
+}
+
+.profilePicPreview{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    margin:10px auto;
+    object-fit: cover;
+    display:block;
+    border:2px solid #fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>My Account</h2>
+
+    <!-- Profile Picture Preview -->
+    <img id="profilePreview" class="profilePicPreview" src="" alt="Profile Picture">
+
+    <!-- Change Nickname -->
+    <input type="text" id="nicknameInput" placeholder="Enter your nickname">
+
+    <!-- Upload Picture -->
+    <input type="file" id="profilePicInput" accept="image/*">
+
+    <button onclick="updateAccount()">Update Account</button>
+
+    <!-- Back to Homepage -->
+    <a href="Homepage2.html" class="backBtn">⬅ Back to Homepage</a>
+
+    <!-- Logout -->
+    <button class="logoutBtn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+// Load user data on page load
+window.onload = function(){
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    if(loggedUser){
+        document.getElementById("nicknameInput").value = loggedUser.nickname || loggedUser.username;
+        document.getElementById("profilePreview").src = loggedUser.profilePic || "https://via.placeholder.com/100";
+    } else {
+        alert("No logged in user found!");
+        window.location.href = "Useraccount.html";
+    }
+}
+
+// Update account info
+function updateAccount(){
+    let nickname = document.getElementById("nicknameInput").value;
+    let fileInput = document.getElementById("profilePicInput");
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Update nickname
+    loggedUser.nickname = nickname;
+
+    // Update profile picture if selected
+    if(fileInput.files && fileInput.files[0]){
+        const img = new Image();
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+            img.src = e.target.result;
+            img.onload = function(){
+                // Resize image using canvas
+                const canvas = document.createElement("canvas");
+                const maxSize = 200; // max width or height
+                let width = img.width;
+                let height = img.height;
+
+                if(width > height){
+                    if(width > maxSize){
+                        height *= maxSize / width;
+                        width = maxSize;
+                    }
+                } else {
+                    if(height > maxSize){
+                        width *= maxSize / height;
+                        height = maxSize;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, width, height);
+
+                loggedUser.profilePic = canvas.toDataURL("image/png");
+                document.getElementById("profilePreview").src = loggedUser.profilePic;
+                saveUserData();
+            }
+        }
+        reader.readAsDataURL(fileInput.files[0]);
+    } else {
+        saveUserData();
+    }
+
+    function saveUserData(){
+        const index = users.findIndex(u => u.email === loggedUser.email);
+        if(index > -1){
+            users[index] = loggedUser;
+            localStorage.setItem("users", JSON.stringify(users));
+            localStorage.setItem("loggedUser", JSON.stringify(loggedUser));
+            alert("Account updated!");
+        }
+    }
+}
+
+// Logout function
+function logout(){
+    localStorage.removeItem("loggedUser");
+    alert("You have been logged out!");
+    window.location.href = "Useraccount.html";
+}
+</script>
+
+</body>
+</html>

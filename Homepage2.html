@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ICT Interactive Website</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("https://static.vecteezy.com/system/resources/previews/028/634/235/large_2x/a-classroom-with-a-blackboard-desk-pens-and-school-supplies-free-photo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #4a0006;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 20px;
+    color: white;
+    position: relative;
+}
+
+/* hamburger */
+.menuBtn {
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* navbar links */
+.navbar a {
+    text-decoration: none;
+    color: white;
+}
+
+/* overlay background */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 900;
+}
+
+/* show overlay */
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* dropdown menu */
+.menuPanel {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 250px;
+    height: 100%;
+    background: #222;
+    padding: 20px;
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.menuPanel a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.menuPanel a:hover {
+    text-decoration: underline;
+}
+
+.menuPanel.show {
+    left: 0;
+}
+
+/* profile info next to menu */
+.userProfile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.userProfile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.userProfile span {
+    color: white;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    margin-top: 80px;
+    color: aliceblue;
+}
+
+.hero h1 {
+    font-size: 90px;
+    letter-spacing: 10px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    color: #ccc;
+}
+
+/* buttons */
+.buttons {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+}
+
+.buttons a {
+    background: #e0b5b5;
+    padding: 25px 45px;
+    border: 5px solid #333;
+    text-decoration: none;
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 6px 6px 0 #333;
+}
+
+.buttons a:hover {
+    transform: scale(1.05);
+}
+
+/* description */
+.desc {
+    text-align: center;
+    margin-top: 80px;
+    font-size: 22px;
+}
+
+/* FOOTER FIX */
+html, body {
+    height: 100%;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+}
+
+footer {
+    background: #9b8899;
+    color: black;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+<!-- MENU PANEL -->
+<div id="menuPanel" class="menuPanel">
+    <h2 style="color:white;">Menu</h2>
+    <a href="Myaccount.html" id="accountLink">User Account</a>
+    <a href="websiteinfo.html">Website Information</a>
+    <a href="Homepage2.html">Homepage</a>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="menuBtn" onclick="toggleMenu()">☰</div>
+    <a href="contacts.html">Contact</a>
+    <a href="mission.html">Mission</a>
+    <a href="vision.html">Vision</a>
+
+    <div class="userProfile" id="userProfile">
+        <img id="profilePic" src="" alt="Profile">
+        <span id="nickname"></span>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>ICT</h1>
+    <h2>The Interactive Learning Website</h2>
+
+    <div class="buttons">
+        <a href="lessons.html">Lessons</a>
+        <a href="coding.html">Coding</a>
+        <a href="quiz.html">Quiz</a>
+    </div>
+
+    <div class="desc">
+        <p>A Website For ICT Students</p>
+        <p>Featuring Lessons, Quizzes and Coding Practice</p>
+    </div>
+</div>
+
+<div class="page">
+    <div class="content"></div>
+
+    <footer>
+       🌐2025-2026 The ICT Interactive Learning Website<br> All Rights Reserved.
+    </footer>
+</div>
+
+<script>
+// MENU TOGGLE
+function toggleMenu() {
+    const menu = document.getElementById("menuPanel");
+    const overlay = document.getElementById("overlay");
+
+    menu.classList.toggle("show");
+    overlay.classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("menuPanel").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+// CHECK LOGGED IN USER
+window.onload = function(){
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser")); 
+    if(loggedUser){
+        // Change menu text
+        document.getElementById("accountLink").innerText = "My Account";
+
+        // Show profile picture and nickname
+        const userProfile = document.getElementById("userProfile");
+        userProfile.style.display = "flex";
+        document.getElementById("profilePic").src = loggedUser.profilePic || "https://via.placeholder.com/40";
+        document.getElementById("nickname").innerText = loggedUser.nickname || loggedUser.username;
+    }
+}
+</script>
+
+</body>
+</html>

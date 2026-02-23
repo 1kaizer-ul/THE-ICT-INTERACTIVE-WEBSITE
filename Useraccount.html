@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Account - ICT Website</title>
+
+<style>
+body{
+    background-image: url("https://images7.alphacoders.com/136/thumb-1920-1362875.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin:0;
+    font-family: Arial;
+}
+
+.container{
+    width:400px;
+    margin:80px auto;
+    background:rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:10px;
+    color:white;
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border: none;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding: 10px;
+    background:#4a0006;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-top:5px;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#800000;
+}
+
+.backBtn{
+    display:block;
+    text-align:center;
+    margin-top:10px;
+    text-decoration:none;
+    background:#555;
+    color:white;
+    padding:10px;
+    border-radius:5px;
+}
+
+.backBtn:hover{
+    background:#333;
+}
+
+.link{
+    text-align:center;
+    margin-top:15px;
+    cursor:pointer;
+    color: #ff6666;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 id="formTitle">Sign Up</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button id="actionBtn" onclick="submitForm()">Sign Up</button>
+
+    <!-- Back to Homepage -->
+    <a href="homepage.html" class="backBtn">⬅ Back to Homepage</a>
+
+    <div class="link" id="toggleLink" onclick="toggleForm()">Already have an account? Login</div>
+</div>
+
+<script>
+let isLogin = false;
+
+function toggleForm(){
+    isLogin = !isLogin;
+    document.getElementById("formTitle").innerText = isLogin ? "Login" : "Sign Up";
+    document.getElementById("actionBtn").innerText = isLogin ? "Login" : "Sign Up";
+    document.getElementById("toggleLink").innerText = isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login";
+}
+
+function submitForm(){
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if(isLogin){
+        // LOGIN
+        let found = users.find(user => user.email === email && user.password === password);
+
+        if(found){
+            // Save logged-in user
+            localStorage.setItem("loggedUser", JSON.stringify(found));
+            alert("Login Successful!");
+            window.location.href = "Homepage2.html";
+        } else {
+            alert("Invalid Email or Password");
+        }
+    } else {
+        // SIGN UP
+        const newUser = {username, email, password, nickname: username, profilePic: ""};
+        users.push(newUser);
+        localStorage.setItem("users", JSON.stringify(users));
+        localStorage.setItem("loggedUser", JSON.stringify(newUser));
+        alert("Sign Up Successful!");
+        window.location.href = "homepage.html";
+    }
+}
+</script>
+
+</body>
+</html>
